@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
   "name": "Global Highlighter",
-  "version": "1.0.0",
-  "description": "Evidenzia gruppi di parole con Ctrl+Alt+1..8, seleziona con Spazio+Frecce e pulisci con Shift+BackSpace.",
+  "version": "1.1.0",
+  "description": "Evidenzia o rimuove testo selezionato nelle aree rich text.",
   "browser_specific_settings": {
     "gecko": {
       "id": "global-highlighter@tuodominio.it",
@@ -16,6 +16,59 @@
     "48": "icons/icon-48.png",
     "96": "icons/icon-96.png",
     "128": "icons/icon-128.png"
+  },
+  "action": {
+    "default_title": "Global Highlighter",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "48": "icons/icon-48.png",
+      "96": "icons/icon-96.png"
+    }
+  },
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": true
+  },
+  "background": {
+    "scripts": ["background.js"]
+  },
+  "commands": {
+    "color-1": {
+      "suggested_key": { "default": "Ctrl+Alt+1" },
+      "description": "Applica il colore 1"
+    },
+    "color-2": {
+      "suggested_key": { "default": "Ctrl+Alt+2" },
+      "description": "Applica il colore 2"
+    },
+    "color-3": {
+      "suggested_key": { "default": "Ctrl+Alt+3" },
+      "description": "Applica il colore 3"
+    },
+    "color-4": {
+      "suggested_key": { "default": "Ctrl+Alt+4" },
+      "description": "Applica il colore 4"
+    },
+    "color-5": {
+      "suggested_key": { "default": "Ctrl+Alt+5" },
+      "description": "Applica il colore 5"
+    },
+    "color-6": {
+      "suggested_key": { "default": "Ctrl+Alt+6" },
+      "description": "Applica il colore 6"
+    },
+    "color-7": {
+      "suggested_key": { "default": "Ctrl+Alt+7" },
+      "description": "Applica il colore 7"
+    },
+    "color-8": {
+      "suggested_key": { "default": "Ctrl+Alt+8" },
+      "description": "Applica il colore 8"
+    },
+    "clear-highlights": {
+      "suggested_key": { "default": "Ctrl+Alt+0" },
+      "description": "Rimuove le evidenziazioni"
+    }
   },
   "content_scripts": [
     {

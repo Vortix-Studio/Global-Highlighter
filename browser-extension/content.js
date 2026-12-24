@@ -10,54 +10,123 @@
     { bg: "rgba(201, 220, 255, 0.55)", border: "#1c7ed6" }
   ];
 
-  function highlightSelection(idx) {
-    const sel = window.getSelection();
-    if (!sel || sel.rangeCount === 0 || sel.isCollapsed) return;
-    const range = sel.getRangeAt(0);
+  function asElement(node) {
+    if (!node) return null;
+    return node.nodeType === Node.ELEMENT_NODE ? node : node.parentElement;
+  }
+
+  function getEditableRoot(node) {
+    const element = asElement(node);
+    if (!element) return null;
+
+    const root = element.closest(
+      '[contenteditable]:not([contenteditable="false"])'
+    );
+
+    return root?.isContentEditable ? root : null;
+  }
+
+  function getSelectedEditor() {
+    const selection = window.getSelection();
+
+    if (!selection || selection.rangeCount === 0 || selection.isCollapsed) {
+      return null;
+    }
+
+    const range = selection.getRangeAt(0);
+    const startEditor = getEditableRoot(range.startContainer);
+    const endEditor = getEditableRoot(range.endContainer);
+
+    if (!startEditor || startEditor !== endEditor) return null;
+
+    return { editor: startEditor, selection, range };
+  }
+
+  function highlightSelection(colorIndex) {
+    const selected = getSelectedEditor();
+    if (!selected) return false;
+
     const mark = document.createElement("mark");
     mark.className = "gh-mark";
-    mark.style.backgroundColor = PALETTE[idx].bg;
-    mark.style.outline = `2px solid ${PALETTE[idx].border}`;
+    mark.style.backgroundColor = PALETTE[colorIndex].bg;
+    mark.style.outline = `2px solid ${PALETTE[colorIndex].border}`;
     mark.style.borderRadius = "4px";
     mark.style.padding = "0 2px";
+
     try {
-      range.surroundContents(mark);
+      selected.range.surroundContents(mark);
     } catch {
-      const frag = range.extractContents();
-      mark.appendChild(frag);
-      range.insertNode(mark);
+      try {
+        const fragment = selected.range.extractContents();
+        mark.appendChild(fragment);
+        selected.range.insertNode(mark);
+      } catch {
+        return false;
+      }
     }
-    sel.removeAllRanges();
+
+    selected.selection.removeAllRanges();
+    return true;
   }
 
-  function clearMarks(deleteText) {
-    document.querySelectorAll("mark.gh-mark").forEach((m) => {
-      if (deleteText) {
-        m.remove();
-      } else {
-        const parent = m.parentNode;
-        while (m.firstChild) parent.insertBefore(m.firstChild, m);
-        parent.removeChild(m);
+  function clearHighlights() {
+    const selected = getSelectedEditor();
+
+    // Se c’è una selezione nell’editor, pulisce quello.
+    // Altrimenti usa l’editor attivo, se è contenteditable.
+    const editor =
+      selected?.editor || getEditableRoot(document.activeElement);
+
+    if (!editor) return false;
+
+    editor.querySelectorAll("mark.gh-mark").forEach((mark) => {
+      const parent = mark.parentNode;
+      if (!parent) return;
+
+      while (mark.firstChild) {
+        parent.insertBefore(mark.firstChild, mark);
       }
+
+      parent.removeChild(mark);
     });
+
+    return true;
   }
 
-  window.addEventListener("keydown", (e) => {
-    if (e.ctrlKey && e.altKey && e.key >= "1" && e.key <= "8") {
-      e.preventDefault();
-      highlightSelection(parseInt(e.key, 10) - 1);
-      return;
+  function deleteSelectedText() {
+    const selected = getSelectedEditor();
+    if (!selected) return false;
+
+    selected.range.deleteContents();
+    selected.selection.removeAllRanges();
+    return true;
+  }
+
+  browser.runtime.onMessage.addListener((message) => {
+    if (message?.action === "highlight") {
+      return Promise.resolve(
+        highlightSelection(message.colorIndex)
+          ? { ok: true }
+          : { ok: false, error: "Seleziona testo in un editor rich text." }
+      );
     }
-    if (e.ctrlKey && e.altKey && e.key === "0") {
-      e.preventDefault();
-      clearMarks(false);
-      return;
+
+    if (message?.action === "clear") {
+      return Promise.resolve(
+        clearHighlights()
+          ? { ok: true }
+          : { ok: false, error: "Non trovo un editor rich text attivo." }
+      );
     }
-    if (e.shiftKey && e.key === "Backspace") {
-      if (document.querySelector("mark.gh-mark")) {
-        e.preventDefault();
-        clearMarks(true);
-      }
+
+    if (message?.action === "delete-selection") {
+      return Promise.resolve(
+        deleteSelectedText()
+          ? { ok: true }
+          : { ok: false, error: "Seleziona testo in un editor rich text." }
+      );
     }
-  }, true);
+
+    return undefined;
+  });
 })();

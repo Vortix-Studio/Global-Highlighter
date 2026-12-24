@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Global Highlighter</title>
+  <style>
+    body {
+      width: 230px;
+      margin: 12px;
+      font: 14px sans-serif;
+    }
+
+    h1 {
+      font-size: 16px;
+      margin: 0 0 10px;
+    }
+
+    .colors {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    button {
+      min-height: 34px;
+      cursor: pointer;
+    }
+
+    .color {
+      border: 2px solid #555;
+      border-radius: 6px;
+    }
+
+    .wide {
+      width: 100%;
+      margin: 4px 0;
+    }
+
+    #status {
+      min-height: 18px;
+      margin-top: 8px;
+      font-size: 12px;
+    }
+  </style>
+</head>
+<body>
+  <h1>Global Highlighter</h1>
+
+  <div class="colors" aria-label="Colori">
+    <button class="color" data-color="0" title="Colore 1" style="background:#fff3a3"></button>
+    <button class="color" data-color="1" title="Colore 2" style="background:#c8f7c5"></button>
+    <button class="color" data-color="2" title="Colore 3" style="background:#c5eff7"></button>
+    <button class="color" data-color="3" title="Colore 4" style="background:#ffd9a0"></button>
+    <button class="color" data-color="4" title="Colore 5" style="background:#ffc9de"></button>
+    <button class="color" data-color="5" title="Colore 6" style="background:#dcd0ff"></button>
+    <button class="color" data-color="6" title="Colore 7" style="background:#ffb3b3"></button>
+    <button class="color" data-color="7" title="Colore 8" style="background:#c9dcff"></button>
+  </div>
+
+  <button id="clear" class="wide">Pulisci evidenziazioni</button>
+  <button id="delete" class="wide">Cancella testo selezionato</button>
+  <button id="options" class="wide">Opzioni / scorciatoie</button>
+
+  <div id="status" role="status"></div>
+  <script src="popup.js"></script>
+</body>
+</html>
