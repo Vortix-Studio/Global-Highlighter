@@ -2,7 +2,7 @@
 [![Build and Test](https://github.com/Vortix-Studio/Highlighter/actions/workflows/build.yml/badge.svg)](https://github.com/Vortix-Studio/Highlighter/actions/workflows/build.yml)
 
 <p align="center">
-  <img src="img/logo3.png" alt="antiX Sidebar" width="360">
+  <img src="icon.png" alt="antiX Sidebar" width="360">
 </p>
 
 Evidenziatore globale di testo per Linux (X11 + GTK3): seleziona del testo in
