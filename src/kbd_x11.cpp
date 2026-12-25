@@ -41,7 +41,7 @@ static void handle_press(XKeyEvent *ke) {
 
 gpointer kbd_thread(gpointer) {
     Display *d = XOpenDisplay(nullptr);
-    if (!d) { g_printerr("Impossibile aprire il display X11\n"); return nullptr; }
+    if (!d) { g_printerr("Cannot open X11 display\n"); return nullptr; }
     XSetErrorHandler(ignore_xerror);
 
     g_bsp_kc   = XKeysymToKeycode(d, XK_BackSpace);

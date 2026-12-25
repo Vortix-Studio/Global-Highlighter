@@ -6,6 +6,26 @@ static constexpr double PI = 3.14159265358979323846;
 
 static GtkWidget *g_color_items[8] = {nullptr};
 static GtkWidget *g_clear_item = nullptr;
+static GtkCssProvider *g_dark_css = nullptr;
+
+static void apply_app_theme(bool dark) {
+    g_object_set(gtk_settings_get_default(), "gtk-application-prefer-dark-theme", dark, nullptr);
+    GdkScreen *scr = gdk_screen_get_default();
+    if (!scr) return;
+    if (dark) {
+        if (!g_dark_css) {
+            g_dark_css = gtk_css_provider_new();
+            gtk_css_provider_load_from_data(g_dark_css,
+                "dialog, window:not(.popup), menu { background-color: #1e1e1e; color: #eeeeee; }"
+                "menuitem:hover { background-color: #333333; }"
+                "button, combobox button { background-image: none; background-color: #333333; color: #eeeeee; border-color: #555555; }",
+                -1, nullptr);
+        }
+        gtk_style_context_add_provider_for_screen(scr, GTK_STYLE_PROVIDER(g_dark_css), GTK_STYLE_PROVIDER_PRIORITY_USER);
+    } else if (g_dark_css) {
+        gtk_style_context_remove_provider_for_screen(scr, GTK_STYLE_PROVIDER(g_dark_css));
+    }
+}
 
 static void rounded_rect(cairo_t *cr, double x, double y, double w, double h, double r) {
     cairo_new_sub_path(cr);
@@ -111,7 +131,7 @@ static std::string format_mod(unsigned int m) {
     if (m & ShiftMask)   s += "Shift+";
     if (m & Mod4Mask)    s += "Super+";
     if (!s.empty() && s.back() == '+') s.pop_back();
-    return s.empty() ? "Nessuno" : s;
+    return s.empty() ? "None" : s;
 }
 
 static gboolean on_capture_key(GtkWidget *, GdkEventKey *ev, gpointer data) {
@@ -137,7 +157,7 @@ static gboolean on_capture_key(GtkWidget *, GdkEventKey *ev, gpointer data) {
     st->capturing = false;
     std::string lbl = format_mod(st->mod);
     const char *kn = gdk_keyval_name(ev->keyval);
-    if (lbl == "Nessuno") lbl = kn ? kn : "?";
+    if (lbl == "None") lbl = kn ? kn : "?";
     else lbl += std::string("+") + (kn ? kn : "?");
     gtk_button_set_label(GTK_BUTTON(st->btn), lbl.c_str());
     return TRUE;
@@ -151,40 +171,47 @@ void update_tray_menu_labels() {
         gtk_menu_item_set_label(GTK_MENU_ITEM(g_color_items[i]), lbl.c_str());
     }
     if (g_clear_item) {
-        std::string lbl = "Pulisci evidenziazioni (" + g_clear_label + ")";
+        std::string lbl = "Clear highlights (" + g_clear_label + ")";
         gtk_menu_item_set_label(GTK_MENU_ITEM(g_clear_item), lbl.c_str());
     }
 }
 
 static void show_options_dialog(GtkMenuItem *, gpointer) {
     GtkWidget *dlg = gtk_dialog_new_with_buttons(
-        "Opzioni — Global Highlighter", nullptr, GTK_DIALOG_MODAL,
-        "Annulla", GTK_RESPONSE_CANCEL, "Applica", GTK_RESPONSE_OK, nullptr);
+        "Options — Global Highlighter", nullptr, GTK_DIALOG_MODAL,
+        "Cancel", GTK_RESPONSE_CANCEL, "Apply", GTK_RESPONSE_OK, nullptr);
     GtkWidget *area = gtk_dialog_get_content_area(GTK_DIALOG(dlg));
     gtk_container_set_border_width(GTK_CONTAINER(area), 12);
     gtk_box_set_spacing(GTK_BOX(area), 8);
 
     CaptureState st_hk{false, true, g_hk_mod, 0, nullptr};
-    gtk_box_pack_start(GTK_BOX(area), gtk_label_new("Modificatore colori (1…8 e 0):"), FALSE, FALSE, 0);
+    gtk_box_pack_start(GTK_BOX(area), gtk_label_new("Color modifier (1…8 and 0):"), FALSE, FALSE, 0);
     st_hk.btn = gtk_button_new_with_label(format_mod(g_hk_mod).c_str());
     g_signal_connect(st_hk.btn, "clicked", G_CALLBACK(+[](GtkButton *b, gpointer p) {
         CaptureState *st = (CaptureState *)p;
         st->capturing = true;
-        gtk_button_set_label(b, "Premi modificatori...");
+        gtk_button_set_label(b, "Press modifiers...");
     }), &st_hk);
     g_signal_connect(st_hk.btn, "key-press-event", G_CALLBACK(on_capture_key), &st_hk);
     gtk_box_pack_start(GTK_BOX(area), st_hk.btn, FALSE, FALSE, 0);
 
     CaptureState st_clr{false, false, g_clear_mod, g_clear_kc, nullptr};
-    gtk_box_pack_start(GTK_BOX(area), gtk_label_new("Scorciatoia pulisci e cancella:"), FALSE, FALSE, 0);
+    gtk_box_pack_start(GTK_BOX(area), gtk_label_new("Clear & delete shortcut:"), FALSE, FALSE, 0);
     st_clr.btn = gtk_button_new_with_label(g_clear_label.c_str());
     g_signal_connect(st_clr.btn, "clicked", G_CALLBACK(+[](GtkButton *b, gpointer p) {
         CaptureState *st = (CaptureState *)p;
         st->capturing = true;
-        gtk_button_set_label(b, "Premi una combinazione...");
+        gtk_button_set_label(b, "Press a combination...");
     }), &st_clr);
     g_signal_connect(st_clr.btn, "key-press-event", G_CALLBACK(on_capture_key), &st_clr);
     gtk_box_pack_start(GTK_BOX(area), st_clr.btn, FALSE, FALSE, 0);
+
+    gtk_box_pack_start(GTK_BOX(area), gtk_label_new("Theme:"), FALSE, FALSE, 0);
+    GtkWidget *cb_theme = gtk_combo_box_text_new();
+    gtk_combo_box_text_append_text(GTK_COMBO_BOX_TEXT(cb_theme), "Light");
+    gtk_combo_box_text_append_text(GTK_COMBO_BOX_TEXT(cb_theme), "Dark");
+    gtk_combo_box_set_active(GTK_COMBO_BOX(cb_theme), g_dark_theme ? 1 : 0);
+    gtk_box_pack_start(GTK_BOX(area), cb_theme, FALSE, FALSE, 0);
 
     gtk_widget_show_all(dlg);
     if (gtk_dialog_run(GTK_DIALOG(dlg)) == GTK_RESPONSE_OK) {
@@ -195,6 +222,8 @@ static void show_options_dialog(GtkMenuItem *, gpointer) {
         g_clear_label = gtk_button_get_label(GTK_BUTTON(st_clr.btn));
         grab_hotkeys(g_x11_dpy, true);
         update_tray_menu_labels();
+        g_dark_theme = (gtk_combo_box_get_active(GTK_COMBO_BOX(cb_theme)) == 1);
+        apply_app_theme(g_dark_theme);
     }
     gtk_widget_destroy(dlg);
 }
@@ -217,7 +246,7 @@ void create_tray_menu() {
     }
     gtk_menu_shell_append(GTK_MENU_SHELL(menu), gtk_separator_menu_item_new());
 
-    GtkWidget *clear_item = gtk_menu_item_new_with_label("Pulisci evidenziazioni");
+    GtkWidget *clear_item = gtk_menu_item_new_with_label("Clear highlights");
     g_clear_item = clear_item;
     g_signal_connect(clear_item, "activate", G_CALLBACK(+[](GtkMenuItem *, gpointer) {
         idle_clear(nullptr);
@@ -225,11 +254,11 @@ void create_tray_menu() {
     gtk_menu_shell_append(GTK_MENU_SHELL(menu), clear_item);
     update_tray_menu_labels();
 
-    GtkWidget *opt_item = gtk_menu_item_new_with_label("Opzioni");
+    GtkWidget *opt_item = gtk_menu_item_new_with_label("Options");
     g_signal_connect(opt_item, "activate", G_CALLBACK(show_options_dialog), nullptr);
     gtk_menu_shell_append(GTK_MENU_SHELL(menu), opt_item);
 
-    GtkWidget *quit_item = gtk_menu_item_new_with_label("Esci");
+    GtkWidget *quit_item = gtk_menu_item_new_with_label("Quit");
     g_signal_connect(quit_item, "activate", G_CALLBACK(+[](GtkMenuItem *, gpointer) {
         gtk_main_quit();
         std::exit(0);
@@ -238,7 +267,9 @@ void create_tray_menu() {
     gtk_widget_show_all(menu);
 
     G_GNUC_BEGIN_IGNORE_DEPRECATIONS
-    GtkStatusIcon *tray = gtk_status_icon_new_from_icon_name("edit-select-all");
+    GtkStatusIcon *tray = g_file_test("browser-extension/icons/icon-48.png", G_FILE_TEST_EXISTS)
+        ? gtk_status_icon_new_from_file("browser-extension/icons/icon-48.png")
+        : gtk_status_icon_new_from_icon_name("edit-select-all");
     gtk_status_icon_set_tooltip_text(tray, "Global Highlighter");
     g_signal_connect(tray, "popup-menu", G_CALLBACK(on_tray_popup), menu);
     G_GNUC_END_IGNORE_DEPRECATIONS

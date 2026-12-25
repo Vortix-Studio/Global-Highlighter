@@ -7,8 +7,8 @@ const Pal PALETTE[8] = {
 };
 
 const char *COLOR_NAMES[8] = {
-    "Giallo", "Verde", "Turchese", "Arancione",
-    "Rosa", "Viola", "Rosso", "Azzurro"
+    "Yellow", "Green", "Turquoise", "Orange",
+    "Pink", "Purple", "Red", "Blue"
 };
 
 const unsigned int LOCK_MASKS[4] = {
@@ -21,6 +21,7 @@ unsigned int g_clear_mod = ShiftMask;
 KeyCode g_clear_kc = 0;
 Display *g_x11_dpy = nullptr;
 std::string g_clear_label = "Shift+BackSpace";
+bool g_dark_theme = false;
 
 int main(int argc, char **argv) {
     gtk_init(&argc, &argv);

@@ -67,7 +67,7 @@ std::vector<GdkRectangle> compute_text_rects(AtspiText *t, int s, int e) {
 
 void apply_selection_color(int idx) {
     AtspiAccessible *desk = atspi_get_desktop(0);
-    if (!desk) { g_printerr("AT-SPI non disponibile\n"); return; }
+    if (!desk) { g_printerr("AT-SPI not available\n"); return; }
 
     AtspiAccessible *target = nullptr;
     gint n = atspi_accessible_get_child_count(desk, nullptr);
@@ -77,7 +77,7 @@ void apply_selection_color(int idx) {
         target = find_focused_text(app, 0);
     }
     if (!target) {
-        g_printerr("Nessuna selezione di testo accessibile nella finestra attiva\n");
+        g_printerr("No accessible text selection in active window\n");
         return;
     }
 
@@ -104,7 +104,7 @@ void apply_selection_color(int idx) {
     gdk_rgba_parse(&m.border, PALETTE[idx].border);
     g_app->marks.push_back(m);
     if (!gdk_screen_is_composited(gdk_screen_get_default())) {
-        g_printerr("Compositore non attivo: impossibile mostrare l'overlay trasparente\n");
+        g_printerr("Compositor not active: cannot show transparent overlay\n");
         return;
     }
     gtk_widget_show_all(g_app->overlay);
@@ -132,11 +132,18 @@ gboolean idle_clear(gpointer) {
 }
 
 gboolean idle_clear_and_delete(gpointer) {
-    for (const Mark &m : g_app->marks) {
+    for (int i = (int)g_app->marks.size() - 1; i >= 0; i--) {
+        Mark &m = g_app->marks[i];
         if (m.win != 0 && m.win != g_app->active_win) continue;
-        if (!m.target || m.end <= m.start) continue;
-        AtspiEditableText *et = atspi_accessible_get_editable_text_iface(m.target);
-        if (et) atspi_editable_text_delete_text(et, m.start, m.end, nullptr);
+        if (m.target && m.end > m.start) {
+            AtspiEditableText *et = atspi_accessible_get_editable_text_iface(m.target);
+            if (et) atspi_editable_text_delete_text(et, m.start, m.end, nullptr);
+        }
+        if (m.target) g_object_unref(m.target);
+        g_app->marks.erase(g_app->marks.begin() + i);
+        break;
     }
-    return idle_clear(nullptr);
+    gtk_widget_queue_draw(g_app->overlay);
+    if (g_app->marks.empty()) gtk_widget_hide(g_app->overlay);
+    return G_SOURCE_REMOVE;
 }

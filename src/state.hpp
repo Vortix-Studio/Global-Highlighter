@@ -33,6 +33,7 @@ extern unsigned int g_clear_mod;
 extern KeyCode g_clear_kc;
 extern Display *g_x11_dpy;
 extern std::string g_clear_label;
+extern bool g_dark_theme;
 
 // atspi_text.cpp
 std::vector<GdkRectangle> compute_text_rects(AtspiText *t, int s, int e);
