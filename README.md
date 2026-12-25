@@ -6,9 +6,7 @@ A system-wide text highlighter for Linux (X11 + AT-SPI2), with a browser extensi
 
 - Installation script:
 
-  bash
-
-- ```
+- ```bash
   ./tools/uninstall.sh
   ```
 
@@ -34,34 +32,24 @@ Works with Firefox and Chromium-based browsers on both X11 and Wayland.
 - Requires an active compositor. If needed, `picom` is started automatically when the app launches.
 - Requires `at-spi2-core` to be running and an accessible toolkit, such as GTK3/GTK4, Qt, LibreOffice, or Firefox.
 
-```
+```bash
 ./tools/install.sh
 ```
 
 Build manually:
 
-bash
-
-```
+```bash
 ./build.sh && ./build/global-highlighter
 ```
 
 Debian / antiX / Ubuntu package (`.deb`):
 
-bash
-
-```
+```bash
 sudo apt install ./build/global-highlighter_1.0.0_amd64.deb
 ```
 
 Arch Linux (`pacman`):
 
-bash
-
-```
+```bash
 cd arch && makepkg -si
 ```
-
-Uninstall:
-
-bash
