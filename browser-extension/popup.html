@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="it">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -43,25 +43,37 @@
       margin-top: 8px;
       font-size: 12px;
     }
+
+    body.dark {
+      background: #1e1e1e;
+      color: #eee;
+    }
+
+    body.dark button.wide {
+      background: #333;
+      color: #eee;
+      border: 1px solid #555;
+      border-radius: 6px;
+    }
   </style>
 </head>
 <body>
   <h1>Global Highlighter</h1>
 
-  <div class="colors" aria-label="Colori">
-    <button class="color" data-color="0" title="Colore 1" style="background:#fff3a3"></button>
-    <button class="color" data-color="1" title="Colore 2" style="background:#c8f7c5"></button>
-    <button class="color" data-color="2" title="Colore 3" style="background:#c5eff7"></button>
-    <button class="color" data-color="3" title="Colore 4" style="background:#ffd9a0"></button>
-    <button class="color" data-color="4" title="Colore 5" style="background:#ffc9de"></button>
-    <button class="color" data-color="5" title="Colore 6" style="background:#dcd0ff"></button>
-    <button class="color" data-color="6" title="Colore 7" style="background:#ffb3b3"></button>
-    <button class="color" data-color="7" title="Colore 8" style="background:#c9dcff"></button>
+  <div class="colors" aria-label="Colors">
+    <button class="color" data-color="0" title="Color 1" style="background:#fff3a3"></button>
+    <button class="color" data-color="1" title="Color 2" style="background:#c8f7c5"></button>
+    <button class="color" data-color="2" title="Color 3" style="background:#c5eff7"></button>
+    <button class="color" data-color="3" title="Color 4" style="background:#ffd9a0"></button>
+    <button class="color" data-color="4" title="Color 5" style="background:#ffc9de"></button>
+    <button class="color" data-color="5" title="Color 6" style="background:#dcd0ff"></button>
+    <button class="color" data-color="6" title="Color 7" style="background:#ffb3b3"></button>
+    <button class="color" data-color="7" title="Color 8" style="background:#c9dcff"></button>
   </div>
 
-  <button id="clear" class="wide">Pulisci evidenziazioni</button>
-  <button id="delete" class="wide">Cancella testo selezionato</button>
-  <button id="options" class="wide">Opzioni / scorciatoie</button>
+  <button id="clear" class="wide">Clear highlights</button>
+  <button id="delete" class="wide">Delete selected text</button>
+  <button id="options" class="wide">Options / shortcuts</button>
 
   <div id="status" role="status"></div>
   <script src="popup.js"></script>

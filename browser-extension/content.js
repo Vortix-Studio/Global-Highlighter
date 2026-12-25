@@ -72,8 +72,8 @@
   function clearHighlights() {
     const selected = getSelectedEditor();
 
-    // Se c’è una selezione nell’editor, pulisce quello.
-    // Altrimenti usa l’editor attivo, se è contenteditable.
+    // If there is a selection inside the editor, clear that one.
+    // Otherwise use the active editor, if it is contenteditable.
     const editor =
       selected?.editor || getEditableRoot(document.activeElement);
 
@@ -107,7 +107,7 @@
       return Promise.resolve(
         highlightSelection(message.colorIndex)
           ? { ok: true }
-          : { ok: false, error: "Seleziona testo in un editor rich text." }
+          : { ok: false, error: "Select text in a rich text editor." }
       );
     }
 
@@ -115,7 +115,7 @@
       return Promise.resolve(
         clearHighlights()
           ? { ok: true }
-          : { ok: false, error: "Non trovo un editor rich text attivo." }
+          : { ok: false, error: "No active rich text editor found." }
       );
     }
 
@@ -123,10 +123,20 @@
       return Promise.resolve(
         deleteSelectedText()
           ? { ok: true }
-          : { ok: false, error: "Seleziona testo in un editor rich text." }
+          : { ok: false, error: "Select text in a rich text editor." }
       );
     }
 
     return undefined;
   });
+
+  window.addEventListener("keydown", (e) => {
+    if (e.shiftKey && e.key === "Backspace") {
+      const marks = document.querySelectorAll("mark.gh-mark");
+      if (marks.length > 0) {
+        e.preventDefault();
+        marks[marks.length - 1].remove();
+      }
+    }
+  }, true);
 })();

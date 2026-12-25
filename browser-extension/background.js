@@ -25,7 +25,6 @@ browser.commands.onCommand.addListener(async (command) => {
   try {
     await browser.tabs.sendMessage(tab.id, message);
   } catch {
-    // Alcune pagine interne di Firefox non accettano script dell’estensione.
+    // Some Firefox internal pages do not accept extension scripts.
   }
 });
-

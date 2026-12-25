@@ -1,35 +1,124 @@
 <!doctype html>
-<html lang="it">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Opzioni — Global Highlighter</title>
+  <title>Options — Global Highlighter</title>
   <style>
     body {
       max-width: 680px;
       margin: 32px auto;
       padding: 0 16px;
-      font: 16px/1.5 sans-serif;
+      font: 15px/1.5 system-ui, sans-serif;
+      color: #222;
+    }
+    h1 { font-size: 1.4rem; margin-bottom: 16px; }
+    .card {
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      padding: 16px;
+      margin-bottom: 16px;
+      background: #fafafa;
+    }
+    .row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .row:last-child { margin-bottom: 0; }
+    label { font-weight: 600; flex: 1; }
+    input.shortcut {
+      width: 210px;
+      padding: 6px 10px;
+      border: 1px solid #bbb;
+      border-radius: 6px;
+      font-family: monospace;
+      font-size: 14px;
+      text-align: center;
+      background: #fff;
+      cursor: pointer;
+    }
+    input.shortcut:focus {
+      outline: 2px solid #1c7ed6;
+      border-color: #1c7ed6;
+    }
+    .actions { display: flex; gap: 10px; align-items: center; }
+    button {
+      padding: 8px 14px;
+      border: 1px solid #bbb;
+      border-radius: 6px;
+      background: #fff;
+      cursor: pointer;
+      font-size: 14px;
+    }
+    button.primary {
+      background: #1c7ed6;
+      color: #fff;
+      border-color: #1c7ed6;
+    }
+    #status { color: #2f9e44; font-weight: 600; margin-left: 8px; }
+    ul { margin: 8px 0 0 18px; padding: 0; }
+    select {
+      width: 232px;
+      padding: 6px 10px;
+      border: 1px solid #bbb;
+      border-radius: 6px;
+      font-size: 14px;
+      background: #fff;
+      color: #222;
+    }
+    body.dark { background: #1e1e1e; color: #eee; }
+    body.dark .card { background: #2b2b2b; border-color: #444; }
+    body.dark input.shortcut,
+    body.dark select,
+    body.dark button:not(.primary) {
+      background: #333;
+      color: #eee;
+      border-color: #555;
     }
   </style>
 </head>
 <body>
-  <h1>Opzioni — Global Highlighter</h1>
+  <h1>Options — Global Highlighter</h1>
 
-  <p>
-    Le scorciatoie sono modificabili nelle impostazioni delle scorciatoie
-    delle estensioni di Firefox. Cerca “Global Highlighter” e assegna i tasti
-    ai comandi colore o a “Rimuove le evidenziazioni”.
-  </p>
+  <div class="card">
+    <div class="row">
+      <label for="hk-mod">Color modifier (used with keys 1–8):</label>
+      <input id="hk-mod" class="shortcut" type="text" readonly placeholder="Click and press modifiers...">
+    </div>
+    <div class="row">
+      <label for="clear-only">Remove highlights (keep text):</label>
+      <input id="clear-only" class="shortcut" type="text" readonly placeholder="Click and press shortcut...">
+    </div>
+    <div class="row">
+      <label for="clear-del">Remove highlights &amp; delete text:</label>
+      <input id="clear-del" class="shortcut" type="text" readonly placeholder="Click and press shortcut...">
+    </div>
+    <div class="row">
+      <label for="theme">Theme:</label>
+      <select id="theme">
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+      </select>
+    </div>
+    <div class="actions" style="margin-top: 14px;">
+      <button id="save" class="primary">Save</button>
+      <button id="reset">Reset defaults</button>
+      <span id="status"></span>
+    </div>
+  </div>
 
-  <p>
-    Per usare i comandi, seleziona il testo in un editor rich text
-    (un’area basata su <code>contenteditable</code>) e premi la scorciatoia.
-  </p>
+  <div class="card">
+    <strong>How it works:</strong>
+    <ul>
+      <li>Click any box above and press the key combination you want to assign.</li>
+      <li>Select text on any page and press <code>&lt;Color modifier&gt; + 1…8</code> to highlight it.</li>
+      <li>Use <strong>Remove highlights</strong> to clear only the colored box, or <strong>Remove highlights &amp; delete text</strong> to delete both.</li>
+    </ul>
+  </div>
 
-  <p>
-    “Cancella testo selezionato” nel popup elimina il testo selezionato:
-    non è la stessa cosa che rimuovere un’evidenziazione.
-  </p>
+  <script src="options.js"></script>
 </body>
 </html>
