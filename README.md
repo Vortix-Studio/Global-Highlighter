@@ -1,47 +1,67 @@
 # Global Highlighter
 
-Evidenziatore di testo globale per Linux (X11 + AT-SPI2) con estensione browser inclusa.
+A system-wide text highlighter for Linux (X11 + AT-SPI2), with a browser extension included.
 
-## Installazione (App Desktop)
+## Installation (Desktop App)
 
-- **Script di installazione**:
-  ```bash
-  ./tools/install.sh
-  ```
-- **Compilazione manuale**:
-  ```bash
-  ./build.sh && ./build/global-highlighter
-  ```
-- **Pacchetto Debian / antiX / Ubuntu (`.deb`)**:
-  ```bash
-  sudo apt install ./build/global-highlighter_1.0.0_amd64.deb
-  ```
-- **Arch Linux (`pacman`)**:
-  ```bash
-  cd arch && makepkg -si
-  ```
-- **Disinstallazione**:
-  ```bash
+- Installation script:
+
+  bash
+
+- ```
   ./tools/uninstall.sh
   ```
 
-## Utilizzo (App Desktop)
+## Usage (Desktop App)
 
-- Avvia l'app: compare l'icona nella **system tray** (se manca un compositore, avvia automaticamente `picom -b`).
-- **Seleziona il testo** in qualsiasi applicazione accessibile (`gedit`, LibreOffice, Firefox, ecc.).
-- **Ctrl+Alt+1…8** : evidenzia la selezione (Yellow, Green, Turquoise, Orange, Pink, Purple, Red, Blue).
-- **Ctrl+Alt+0** : rimuove tutte le evidenziazioni.
-- **Shift+BackSpace** : elimina l'ultimo blocco evidenziato e il relativo testo.
-- **Clic destro sull'icona nella tray** : menù rapido con colori, pulizia, **Options** (scorciatoie personalizzabili e tema **Light / Dark**) e **Quit**.
+- Launch the app. Its icon appears in the system tray. If no compositor is running, the app automatically starts `picom -b`.
+- Select text in any supported application, such as `gedit`, LibreOffice, or Firefox.
+- Ctrl+Alt+1…8: Highlight the selection using Yellow, Green, Turquoise, Orange, Pink, Purple, Red, or Blue.
+- Ctrl+Alt+0: Remove all highlights.
+- Shift+Backspace: Delete the most recently highlighted block and its associated text.
+- Right-click the tray icon to open the quick menu, with color options, clear highlights, Options (customizable shortcuts and Light / Dark themes), and Quit.
 
-## Estensione Browser (`browser-extension/`)
+## Browser Extension (`browser-extension/`)
 
-Funziona su Firefox e browser Chromium (sia su X11 che su Wayland):
-- Evidenzia il testo nei campi rich-text (`contenteditable`) direttamente nel DOM, restando agganciato alle parole durante lo scorrimento.
-- Include popup rapido, pagina **Options** con scorciatoie personalizzabili e tema **Light / Dark**.
+Works with Firefox and Chromium-based browsers on both X11 and Wayland.
 
-## Requisiti e limiti (App Desktop)
+- Highlights text in rich-text fields (`contenteditable`) directly in the DOM, keeping highlights attached to words while scrolling.
+- Includes a quick-access popup and an Options page with customizable shortcuts and Light / Dark themes.
 
-- Sessione **X11** (su Wayland funziona solo con finestre XWayland; per i browser usa l'estensione in `browser-extension/`).
-- Compositore attivo (`picom` viene avviato automaticamente all'avvio se necessario).
-- `at-spi2-core` attivo e toolkit accessibile (GTK3/GTK4, Qt, LibreOffice, Firefox).
+## Requirements and Limitations (Desktop App)
+
+- Requires an X11 session. On Wayland, the desktop app works only with XWayland windows. For browsers, use the extension in `browser-extension/`.
+- Requires an active compositor. If needed, `picom` is started automatically when the app launches.
+- Requires `at-spi2-core` to be running and an accessible toolkit, such as GTK3/GTK4, Qt, LibreOffice, or Firefox.
+
+```
+./tools/install.sh
+```
+
+Build manually:
+
+bash
+
+```
+./build.sh && ./build/global-highlighter
+```
+
+Debian / antiX / Ubuntu package (`.deb`):
+
+bash
+
+```
+sudo apt install ./build/global-highlighter_1.0.0_amd64.deb
+```
+
+Arch Linux (`pacman`):
+
+bash
+
+```
+cd arch && makepkg -si
+```
+
+Uninstall:
+
+bash
