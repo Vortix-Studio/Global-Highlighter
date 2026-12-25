@@ -1,27 +1,30 @@
-# Code of Conduct
+# Contributor Covenant Code of Conduct
 
-## Our Commitment
+## Our Pledge
 
-We want the antiX-Sidebar community to be welcoming and respectful to everyone, regardless of experience, age, identity, background, or origin. Everyone participating in the project is expected to contribute in a civil and constructive manner.
+We as members, contributors, and leaders pledge to make participation in our
+community a harassment-free experience for everyone, regardless of age, body
+size, visible or invisible disability, ethnicity, sex characteristics, gender
+identity and expression, level of experience, education, socio-economic status,
+nationality, personal appearance, race, religion, or sexual identity and
+orientation.
 
-## Expected Behavior
+## Our Standards
 
-- Use respectful and inclusive language.
-- Be open to feedback and different points of view.
-- When reporting an issue, provide useful information to help reproduce and resolve it.
-- Focus on ideas and code, not personal attacks.
-- Respect other people’s privacy: do not share personal information without consent.
+Examples of behavior that contributes to a positive environment:
+* Demonstrating empathy and kindness toward other people
+* Being respectful of differing opinions, viewpoints, and experiences
+* Giving and gracefully accepting constructive feedback
+* Accepting responsibility and apologizing to those affected by our mistakes
 
-## Unacceptable Behavior
-
-Harassment, insults, threats, discrimination, personal attacks, sharing private information without consent, and other behavior that makes participation hostile or unsafe are not acceptable.
-
-## Reporting
-
-If you experience or witness inappropriate behavior, contact the project maintainers at [this email address](mailto:vortix.studio@ik.me). Reports will be handled confidentially and addressed appropriately.
+Examples of unacceptable behavior:
+* The use of sexualized language or imagery, and sexual attention or advances of any kind
+* Trolling, insulting or derogatory comments, and personal or political attacks
+* Public or private harassment
+* Publishing others' private information without explicit permission
 
 ## Enforcement
 
-Project maintainers may remove content or restrict the participation of anyone who violates this code. In serious cases, they may exclude someone from the project or community.
-
-This code applies to the project’s spaces, including repositories, issues, pull requests, and other official channels.
+Instances of abusive, harassing, or otherwise unacceptable behavior may be
+reported to the project team at **vortix.studio@ik.me**. All complaints will be
+reviewed and investigated promptly and fairly.
