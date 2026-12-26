@@ -2,6 +2,10 @@
 
 A system-wide text highlighter for Linux (X11 + AT-SPI2), with a browser extension included.
 
+<p align="center">
+  <img src="icon.png" alt="antiX Sidebar" width="360">
+</p>
+
 ## Installation (Desktop App)
 
 - Installation script:
