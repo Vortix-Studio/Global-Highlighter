@@ -32,7 +32,7 @@ A global word highlighter for **Linux (X11 + AT-SPI2)** written in **C++17 / GTK
   ```
 - **Arch Linux (`pacman`):**
   ```bash
-  sudo pacman -U ./arch/global-highlighter-*.pkg.tar.xz
+  sudo pacman -U global-highlighter-1.0.0-aarch64.pkg.tar.xz
   ```
   *(Or build from source with `cd arch && makepkg -si`)*
 - **Install script (user local):**
