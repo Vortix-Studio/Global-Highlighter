@@ -1,7 +1,7 @@
 # Global Highlighter
 
 <p align="center">
-  <img src="browser-extension/icons/icon-128.png" alt="Global Highlighter" width="128">
+  <img src="icon.png" alt="Global Highlighter" width="128">
 </p>
 
 A global word highlighter for **Linux (X11 + AT-SPI2)** written in **C++17 / GTK3**, paired with a **Manifest V3 Browser Extension** for Firefox and Chromium-based browsers.
