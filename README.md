@@ -1,5 +1,8 @@
 # Global Highlighter
 
+[![Build and Test](https://github.com/Vortix-Studio/Global-Highlighter/actions/workflows/build.yml/badge.svg)](https://github.com/Vortix-Studio/Global-Highlighter/actions/workflows/build.yml) ![License](https://img.shields.io/github/license/Vortix-Studio/Global-Highlighter) ![Latest Release](https://img.shields.io/github/v/release/Vortix-Studio/Global-Highlighter
+)
+
 <p align="center">
   <img src="icon.png" alt="Global Highlighter" width="128">
 </p>
