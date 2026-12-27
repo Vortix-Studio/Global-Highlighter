@@ -1,10 +1,14 @@
 # Global Highlighter
 
-A system-wide text highlighter for Linux (X11 + AT-SPI2), with a browser extension included.
+[![Build and Test](https://github.com/Vortix-Studio/Global-Highlighter/actions/workflows/build.yml/badge.svg)](https://github.com/Vortix-Studio/Global-Highlighter/actions/workflows/build.yml)
 
 <p align="center">
   <img src="icon.png" alt="antiX Sidebar" width="360">
 </p>
+
+
+A system-wide text highlighter for Linux (X11 + AT-SPI2), with a browser extension included.
+
 
 ## Installation (Desktop App)
 
@@ -56,4 +60,8 @@ Arch Linux (`pacman`):
 
 ```bash
 cd arch && makepkg -si
+```
+Arch package (`.xz`)
+```bash
+sudo pacman -U global-highlighter-1.0.0-1-aarch64.pkg.tar.xz
 ```
