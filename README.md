@@ -53,9 +53,17 @@ A global word highlighter for **Linux (X11 + AT-SPI2)** written in **C++17 / GTK
 
 ## Browser Extension (`browser-extension/`)
 
-Works on **Firefox** and **Chromium/Chrome/Brave/Edge** (both X11 and Wayland):
-- **Firefox:** Open `about:debugging` → *This Firefox* → *Load Temporary Add-on* → select `browser-extension/manifest.json`.
-- **Chrome / Chromium:** Open `chrome://extensions` → enable *Developer mode* → *Load unpacked* → select `browser-extension/`.
+Works on **Firefox** and **Chromium-based browsers** (Chrome, Brave, and Edge) on both X11 and Wayland.
+
+### Install
+
+- **Firefox:** Install [Global Highlighter from Firefox Add-ons](https://addons.mozilla.org/en-US/firefox/addon/global-highlighter/).
+- **Chrome / Chromium / Brave / Edge:** Open `chrome://extensions` (or the browser’s equivalent), enable **Developer mode**, select **Load unpacked**, and choose `browser-extension/`.
+
+### Temporary development install
+
+- **Firefox:** Open `about:debugging` → **This Firefox** → **Load Temporary Add-on**, then select `browser-extension/manifest.json`.
+- **Chrome / Chromium / Brave / Edge:** Open `chrome://extensions` → enable **Developer mode** → **Load unpacked** → select `browser-extension/`.
 
 ## Repository Structure
 
